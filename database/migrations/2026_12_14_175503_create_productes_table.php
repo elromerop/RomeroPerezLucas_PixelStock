@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\Plataforma;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -15,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->string('sku', 12)->unique();
             $table->string('nom', 100);
-            $table->enum('plataforma', ['NES', 'SNES', 'MEGADRIVE', 'GAMEBOY', 'N64', 'PLAYSTATION']);
+            $table->enum('plataforma', Plataforma::cases());
             $table->decimal('preu_venda',8,2);
             $table->timestamps();
         });
