@@ -27,6 +27,6 @@ class DatabaseSeeder extends Seeder
 
         $this->call(CategoriaSeeder::class);
 
-        Producte::factory(30)->create();
+        //Producte::factory(30)->create();
     }
 }
