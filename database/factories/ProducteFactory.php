@@ -19,12 +19,21 @@ class ProducteFactory extends Factory
      */
     public function definition(): array
     {
+        $plataforma = fake()->randomElement(Plataforma::cases());
         return [
-            'sku'=>fake()->unique(),
-            'nom'=>fake()->name(),
-            'plataforma'=>fake()->randomElement(Plataforma::cases()),
-            'preu_venda'=>fake()->randomFloat(2,10,70),
-            'categoria_id'=>Categoria::inRandomOrder()->first()->id,
+            'sku'=>$this->generarCodi($plataforma),
+            'nom'=>fake()->unique()->words(3, true),
+            'plataforma'=>$plataforma,
+            'preu_venda'=>fake()->randomFloat(2, 10, 70),
+            'categoria_id'=>Categoria::inRandomOrder()->first()->id
         ];
+    }
+
+    private function generarCodi(Plataforma $plataforma): string
+    {
+        $prefix = substr($plataforma->value, 0, 3);
+        $numeros = fake()->unique()->numerify('#####');
+
+        return $prefix . '-' . $numeros;
     }
 }
