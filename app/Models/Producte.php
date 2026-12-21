@@ -12,7 +12,7 @@ class Producte extends Model
     use HasFactory;
 
     protected $table = 'productes';
-    protected $fillable = ['sku', 'nom', 'plataforma', 'preu_venda','categoria_id'];
+    protected $fillable = ['sku', 'nom', 'plataforma', 'preu_venda','categoria_id','actiu'];
     protected function casts(): array
     {
         return ['plataforma' => Plataforma::class];

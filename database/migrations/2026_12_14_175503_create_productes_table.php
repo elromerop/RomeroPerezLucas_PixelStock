@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('nom', 100);
             $table->enum('plataforma', Plataforma::cases());
             $table->decimal('preu_venda',8,2);
+            $table->boolean('actiu')->default(true);
             $table->timestamps();
         });
     }

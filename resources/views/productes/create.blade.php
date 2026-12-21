@@ -31,7 +31,7 @@
             <label class="form-label">Plataforma</label>
             <select name="plataforma" class="form-select">
                 @foreach ($plataformes as $plat)
-                    <option value="{{ $plat->value }}" @selected(old('categoria') == $plat->value)>
+                    <option value="{{ $plat->value }}" @selected(old('plataforma') == $plat->value)>
                         {{ $plat->value }}
                     </option>
                 @endforeach
